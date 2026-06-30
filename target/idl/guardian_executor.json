@@ -1,0 +1,114 @@
+{
+  "address": "3ZaZPotJCG3fzUvVjbZLLDYcvn8zwdg73n8DC9uwfcX6",
+  "metadata": {
+    "name": "guardian_executor",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "execute_with_verified_decision",
+      "docs": [
+        "Execute transaction with cryptographically-verified AI decision"
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "ai_authority"
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        },
+        {
+          "name": "instruction_sysvar"
+        },
+        {
+          "name": "nonce_pda",
+          "writable": true
+        },
+        {
+          "name": "delayed_tx",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "decision",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "recipient",
+          "type": "publicKey"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "expiry_timestamp",
+          "type": "u64"
+        },
+        {
+          "name": "delay_seconds",
+          "type": "i64"
+        },
+        {
+          "name": "partial_amount",
+          "type": "u64"
+        },
+        {
+          "name": "signature",
+          "type": {
+            "array": [
+              "u8",
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "execute_delayed_transaction",
+      "docs": [
+        "Execute a delayed transaction (after timelock expires)"
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        },
+        {
+          "name": "delayed_tx",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [],
+  "types": [],
+  "events": [],
+  "errors": []
+}
